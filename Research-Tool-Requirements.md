@@ -1,4 +1,3 @@
-# Question 2 — What Tool Set Do We Actually Need?
 > **Research Question:** What is the right set of tools? Are create/read/add/remove sufficient, or do you need more fine-grained operations (add attribute, add operation, add relationship)?
 
 ## 1. Baseline Analysis: Four-Tool Subset
