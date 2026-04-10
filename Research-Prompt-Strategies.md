@@ -124,3 +124,17 @@ Phase 3: Define relationships
 Phase 4: Confirm with the user
 Phase 5: Generate the diagram
 ```
+
+# Prompting Strategies Comparison (for Interview-Driven UML Agent)
+
+| Strategy                 | Core Idea                          | Strengths                                                                 | Weaknesses                                                              | Best Use in Your Task                          |
+|--------------------------|------------------------------------|-----------------------------------------------------------|-------------------------------------------------------------------------|------------------------------------------------|
+| **System Prompt**         | Define role & behavior globally    | Strong control, consistent behavior, low cost                           | Can be ignored, abstract instructions only                              | Enforce interview rules & structure            |
+| **Few-Shot Prompting**    | Learn from examples                | Improves question quality, consistency, realistic dialogue              | Token cost, needs good examples                                         | Teach good interview flow                      |
+| **Chain-of-Thought**      | Step-by-step reasoning             | Better reasoning, fewer logical errors                                  | Slower, can over-explain (bad UX)                                       | Internal reasoning for missing info detection  |
+| **ReAct**                 | Reason + act (tools)               | Great for multi-step workflows, integrates tools                        | More complex to implement                                               | Tool-based UML generation (add node, etc.)     |
+| **Self-Ask**              | Ask questions before answering     | Reduces hallucination, improves completeness                            | Can feel slow if overused                                               | Driving interview questions                    |
+| **Instruction Decomposition** | Break into phases            | Clear structure, predictable flow, easy to control                      | Can feel rigid                                                          | Structuring interview phases                   |
+| **Zero-Shot (baseline)**  | No examples, just instruction      | Simple, fast                                                            | High hallucination, poor interviews                                     | Not recommended                                |
+
+---
