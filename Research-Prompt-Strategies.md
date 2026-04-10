@@ -128,4 +128,85 @@ Phase 5: Generate the diagram
 | **Instruction Decomposition** | Break into phases            | Clear structure, predictable flow, easy to control                      | Can feel rigid                                                          | Structuring interview phases                   |
 | **Zero-Shot (baseline)**  | No examples, just instruction      | Simple, fast                                                            | High hallucination, poor interviews                                     | Not recommended                                |
 
----
+# Evaluation
+
+## Evaluation Criteria
+- Asks clarifying questions before generating  
+- Avoids assumptions / hallucinations  
+- Follows interview phases  
+- Produces a smooth user experience  
+- Leads to better final UML output  
+
+## 1. System Prompt
+
+- **Clarifying Questions:** ✅ Good (if explicitly instructed)
+- **Avoids Hallucination:** ⚠️ Medium (depends on wording)
+- **Follows Phases:** ⚠️ Medium (needs strong structure)
+- **User Experience:** ✅ Smooth (no overhead)
+- **Final UML Quality:** ⚠️ Medium–Good
+
+**Summary:**  
+Provides the foundation, but alone it is not sufficient to enforce good interview behavior.
+
+## 2. Few-Shot Prompting
+
+- **Clarifying Questions:** ✅ Very Good
+- **Avoids Hallucination:** ✅ Good (learns from examples)
+- **Follows Phases:** ✅ Very Good (if examples structured)
+- **User Experience:** ✅ Natural & smooth
+- **Final UML Quality:** ✅ High
+
+**Summary:**  
+One of the most effective strategies for improving interview quality and realism.
+
+## 3. Chain-of-Thought (CoT)
+
+- **Clarifying Questions:** ⚠️ Medium (indirect)
+- **Avoids Hallucination:** ✅ Good
+- **Follows Phases:** ✅ Good
+- **User Experience:** ⚠️ Medium (can be verbose)
+- **Final UML Quality:** ✅ High
+
+**Summary:**  
+Improves reasoning and correctness, but should be used internally to avoid harming UX.
+
+## 4. ReAct (Reason + Act)
+
+- **Clarifying Questions:** ⚠️ Medium (depends on combination)
+- **Avoids Hallucination:** ✅ Very Good (tool grounding)
+- **Follows Phases:** ✅ Very Good
+- **User Experience:** ✅ Good (clear actions)
+- **Final UML Quality:** ✅ Very High
+
+**Summary:**  
+Excellent for execution and correctness, especially when combined with interview strategies.
+
+## 5. Self-Ask
+
+- **Clarifying Questions:** ✅ Excellent
+- **Avoids Hallucination:** ✅ Very Good
+- **Follows Phases:** ⚠️ Medium (not structured by default)
+- **User Experience:** ⚠️ Medium (can feel slow)
+- **Final UML Quality:** ✅ High
+
+**Summary:**  
+Very strong for identifying missing information, but needs structure to avoid inefficiency.
+
+## 6. Instruction Decomposition
+
+- **Clarifying Questions:** ✅ Very Good
+- **Avoids Hallucination:** ✅ Good
+- **Follows Phases:** ✅ Excellent
+- **User Experience:** ✅ Good (predictable flow)
+- **Final UML Quality:** ✅ Very High
+
+**Summary:**  
+Best for structuring the interview process into clear, controllable phases.
+
+## Conclusion
+
+- **Best for interview quality:** Few-Shot + Instruction Decomposition + Self-Ask  
+- **Best for correctness & execution:** ReAct + Chain-of-Thought  
+- **Essential baseline:** System Prompt  
+
+> No single strategy is sufficient alone — the best results come from combining structured prompting (system + decomposition), behavioral guidance (few-shot), and reasoning/tool strategies (CoT + ReAct).
