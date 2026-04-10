@@ -20,8 +20,6 @@ Always ask clarifying questions before generating a diagram.
 Do not assume missing information.
 ```
 
----
-
 ## 2. Few-Shot Prompting
 
 **Description**  
@@ -40,8 +38,6 @@ Assistant: What are the main entities (e.g., Book, Member, Loan)?
 User: Book, Member, Loan.
 Assistant: What relationships exist between these entities?
 ```
-
----
 
 ## 3. Chain-of-Thought (CoT) Prompting
 
@@ -62,7 +58,6 @@ Think step by step:
 4. Ask missing questions
 ```
 
----
 
 ## 4. ReAct (Reason + Act)
 
@@ -81,8 +76,6 @@ Action: add-node tool (Class: Patient)
 Observation: Class created successfully.
 Thought: Now add attributes.
 ```
-
----
 
 ## 5. Self-Ask Prompting
 
@@ -103,8 +96,6 @@ What information is missing?
 
 Ask the user about missing parts before proceeding.
 ```
-
----
 
 ## 6. Instruction Decomposition
 
