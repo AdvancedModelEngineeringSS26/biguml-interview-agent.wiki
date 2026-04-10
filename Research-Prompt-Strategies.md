@@ -125,7 +125,7 @@ Phase 4: Confirm with the user
 Phase 5: Generate the diagram
 ```
 
-# Prompting Strategies Comparison (for Interview-Driven UML Agent)
+## Comparison table
 
 | Strategy                 | Core Idea                          | Strengths                                                                 | Weaknesses                                                              | Best Use in Your Task                          |
 |--------------------------|------------------------------------|-----------------------------------------------------------|-------------------------------------------------------------------------|------------------------------------------------|
