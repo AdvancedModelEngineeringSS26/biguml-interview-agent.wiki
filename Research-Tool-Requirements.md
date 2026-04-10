@@ -157,3 +157,7 @@ Just wrap the existing GLSP handlers directly. Fast, low risk.
 - Fixes the reliability issues we'd have with Phase 1 alone
 
 **Phase 3 (Optional – Later):** Evaluate Tier 3 based on what users actually need.
+
+
+Questions for Interim 1:
+* What is the state of the MCP? Should we mock the MCP? CLI?
