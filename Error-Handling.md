@@ -82,17 +82,10 @@ During our research, we identified additional edge cases that require handling b
 - This is when the code is perfectly valid, but the UML logic is wrong, such as creating a generalization from a Class to an Attribute.
 - It happens because the language model lacks deep domain knowledge, meaning the model server must reject the operation and send a semantic error back to the agent.
 
-### Security and Path Traversal
-- This is when the agent attempts to create or modify a file outside of the allowed VS Code workspace.
-- It happens because the agent blindly follows a malicious or poorly phrased user prompt, requiring strict input sanitization on all file-path parameters.
-
 ### Parallel Tool Collisions
 - This is when the agent streams multiple tool calls in rapid succession, causing the second tool to fail because the first tool's node has not been officially registered yet.
 - It happens because the agent generates text faster than the model server can update the abstract syntax tree, requiring us to implement async state locks.
 
-### Cost and Latency Runaways
-- This is when the agent gets stuck in a loop of planning and retrieving data, blowing past API budgets and causing massive delays.
-- It happens because the agent does not natively understand time or token limits, requiring the circuit breaker to track total tool invocations per request.
 
 ## 5. Proposal for the Interview Agent
 Based on the analysis, we propose a three-phase error handling architecture for the interview agent.
