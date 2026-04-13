@@ -68,23 +68,28 @@ We evaluated different ways to handle errors to find the best balance between us
 | Granular Tools | Reduces abstraction confusion and hallucinations | Requires developing and maintaining more tools | Complex nested elements like attributes and operations |
 
 ## 4. Advanced Findings and Edge Cases
-During our research, we identified additional edge cases that require handling beyond basic tool failures.
 
-### Context Window Overflow
-- This is when the language model forgets the earlier parts of the conversation or the initial diagram structure.
-- It happens because the diagram grows too large, pushing early context out of the memory window, leading to duplicate nodes or broken relationships.
+During our research, we identified four critical edge cases that require handling beyond basic tool failures.
 
 ### Partial Success and Rollbacks
-- This is when a multi-step operation fails halfway through, leaving a half-finished element in the diagram.
-- It happens because the agent successfully calls add-node but then fails to call add-attribute, requiring us to either leave the model in a dirty state or implement an undo mechanism via the model server.
+* **What it is:** This occurs when a multi-step operation fails halfway through, leaving a half-finished element in the diagram (e.g., adding a Class succeeds, but adding its Attributes fails).
+* **Why it happens:** The agent executes tools sequentially. If we stop it midway, the Abstract Syntax Tree (AST) is left in a dirty state.
+* **Proposed Solution:** Implement a transactional Rollback mechanism. If a multi-step task fails and the circuit breaker trips, the system must automatically call the model server's "undo" command to revert the diagram to its previous clean state.
 
 ### Semantic vs Syntactic Errors
-- This is when the code is perfectly valid, but the UML logic is wrong, such as creating a generalization from a Class to an Attribute.
-- It happens because the language model lacks deep domain knowledge, meaning the model server must reject the operation and send a semantic error back to the agent.
+* **What it is:** This is when the code is perfectly valid, but the UML logic is wrong, such as creating a generalization from a Class to an Attribute.
+* **Why it happens:** The language model lacks deep domain knowledge, so the syntax passes the tools but the diagram becomes logically useless.
+* **Proposed Solution:** Introduce a Human-in-the-Loop step. Before executing massive structural changes, the agent should generate a Markdown preview of its plan and ask the user for confirmation.
 
-### Parallel Tool Collisions
-- This is when the agent streams multiple tool calls in rapid succession, causing the second tool to fail because the first tool's node has not been officially registered yet.
-- It happens because the agent generates text faster than the model server can update the abstract syntax tree, requiring us to implement async state locks.
+### Parallel Tool Collisions (Race Conditions)
+* **What it is:** This happens when the agent streams multiple tool calls in rapid succession, causing the second tool to fail because the first tool's node has not been officially registered yet.
+* **Why it happens:** The language model generates text much faster than the model server can parse and update the AST.
+* **Proposed Solution:** Implement Async State Locks in the tool execution layer. Tools must be forced to execute strictly one by one, waiting for the server's confirmation before the next tool is allowed to fire.
+
+### Context Window Overflow
+* **What it is:** This is when the language model forgets the earlier parts of the conversation or the initial diagram structure.
+* **Why it happens:** Because the diagram grows too large, it pushes early context out of the memory window, leading to duplicate nodes or broken relationships.
+* **Proposed Solution:** Implement State Summarization. Instead of feeding the entire raw .uml file back to the agent on every turn, the system should generate and inject a compressed summary of the diagram's current state.
 
 
 ## 5. Proposal for the Interview Agent
